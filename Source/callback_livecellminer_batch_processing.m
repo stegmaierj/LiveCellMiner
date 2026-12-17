@@ -94,7 +94,7 @@ for i=1:length(inputFolders)
     if (isfield(configuration, 'maxAllowedNNAvgDist'))
         parameters.maxAllowedNNAvgDist = configuration.maxAllowedNNAvgDist;
     else
-        parameters.maxAllowedNNAvgDist = 0.5;
+        parameters.maxAllowedNNAvgDist = 0.33;
     end
 
     if (isfield(configuration, 'useMaxNucleusDiameterUpperBound'))
