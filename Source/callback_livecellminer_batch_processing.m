@@ -91,6 +91,18 @@ for i=1:length(inputFolders)
         parameters.useWatershed = false;
     end
 
+    if (isfield(configuration, 'maxAllowedNNAvgDist'))
+        parameters.maxAllowedNNAvgDist = configuration.maxAllowedNNAvgDist;
+    else
+        parameters.maxAllowedNNAvgDist = 0.5;
+    end
+
+    if (isfield(configuration, 'useMaxNucleusDiameterUpperBound'))
+        parameters.useMaxNucleusDiameterUpperBound = configuration.useMaxNucleusDiameterUpperBound;
+    else
+        parameters.useMaxNucleusDiameterUpperBound = true;
+    end
+
     parameters.reprocessCellpose = configuration.reprocessCellpose;
     parameters.reprocessDetection = configuration.reprocessDetection;
     parameters.reprocessTracking = configuration.reprocessTracking;

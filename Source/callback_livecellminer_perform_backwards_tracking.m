@@ -63,7 +63,11 @@ function d_orgs_new = callback_livecellminer_perform_backwards_tracking(d_orgs, 
                 
                 distances = mean(nnDistances(:,3:end), 2);
 
-                currentClusterCutoff = min(0.33 * mean(distances), parameters.maxLinkingDistancePixel);
+                if (parameters.useMaxNucleusDiameterUpperBound)
+                    currentClusterCutoff = min(parameters.maxAllowedNNAvgDist * mean(distances), parameters.maxLinkingDistancePixel);
+                else
+                    currentClusterCutoff = parameters.maxAllowedNNAvgDist * mean(distances);
+                end
                 %currentClusterCutoff = min(0.33 * mean(distances), 3*parameters.averageNucleusDiameter);
                 %currentClusterCutoff = 0.5 * mean(distances);
             else
